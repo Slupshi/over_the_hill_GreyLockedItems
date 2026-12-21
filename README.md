@@ -14,7 +14,16 @@ A small [MelonLoader](https://github.com/LavaGang/MelonLoader) mod for **Over th
 ## Requirements
 
 - Over the Hill (Steam, Windows)
-- [MelonLoader](https://github.com/LavaGang/MelonLoader/releases) **0.7.x** (tested with 0.7.5 Open-Beta, game built with Unity 6000.0.75f1)
+- [MelonLoader](https://github.com/LavaGang/MelonLoader/releases) **0.7.x**
+
+### Tested with
+
+| | Version |
+|---|---|
+| Over the Hill | Steam build **27479565** (updated 2026-12-20), Unity 6000.0.75f1 |
+| MelonLoader | 0.7.5 Open-Beta |
+
+To see your game's build, open `steamapps\appmanifest_2929250.acf` in your Steam folder and look at the `buildid` line. Other builds may work too, but were not tested.
 
 ## Installation
 
