@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Il2Cpp;
+using MelonLoader;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,6 +28,7 @@ namespace GreyLockedItems
 
         static bool open;
         static bool dirty;
+        static bool reported;
         static float nextScan;
         static GameObject menuRoot;
         static IntPtr lockSpritePtr;
@@ -88,9 +90,15 @@ namespace GreyLockedItems
 
                 foreach (var e in greyed.Values) Enforce(e);         // struct enumerator: no allocation
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                dirty = true;   // a card was destroyed under our feet: rebuild the list next frame
+                dirty = true;   // rebuild the list next frame
+                // Log once: after a game update this may fail every frame, and users must have something to report.
+                if (!reported)
+                {
+                    reported = true;
+                    Melon<Mod>.Logger.Warning($"Greying failed: {e}");
+                }
             }
         }
 

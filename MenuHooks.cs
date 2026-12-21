@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 using Il2Cpp;
+using Il2CppInterop.Runtime;
 using MelonLoader;
 
 namespace GreyLockedItems
@@ -52,10 +53,22 @@ namespace GreyLockedItems
             }
         }
 
-        static void OnOpen(StateMerchantMenu __instance) => Greyer.OnMenuOpened(__instance);
+        static void OnOpen(StateMerchantMenu __instance)
+        {
+            if (IsMenu(__instance)) Greyer.OnMenuOpened(__instance);
+        }
 
         static void OnClose() => Greyer.OnMenuClosed();
 
-        static void OnContentChanged(StateMerchantMenu __instance) => Greyer.OnContentChanged(__instance);
+        static void OnContentChanged(StateMerchantMenu __instance)
+        {
+            if (IsMenu(__instance)) Greyer.OnContentChanged(__instance);
+        }
+
+        // If a game update folds a hooked method with others (see the warning above), the hook also runs
+        // on objects that are not the menu: reading menu fields from them would crash the game.
+        static bool IsMenu(StateMerchantMenu s) =>
+            s != null && s.Pointer != IntPtr.Zero &&
+            IL2CPP.il2cpp_object_get_class(s.Pointer) == Il2CppClassPointerStore<StateMerchantMenu>.NativeClassPtr;
     }
 }

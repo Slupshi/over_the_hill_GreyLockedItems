@@ -2,15 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <AssemblyName>GreyLockedItems</AssemblyName>
-    <RootNamespace>GreyLockedItems</RootNamespace>
-    <LangVersion>latest</LangVersion>
-    <Nullable>disable</Nullable>
-    <ImplicitUsings>disable</ImplicitUsings>
     <!-- net6.0 is out of support: silence the warning, it is the runtime MelonLoader uses -->
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
-    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
 
     <!-- Game install folder. Override it if your game is elsewhere:
          dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\over the hill" -->
@@ -26,13 +19,12 @@
     <Reference Include="$(MLDir)\MelonLoader.dll" Private="false" />
     <Reference Include="$(MLDir)\0Harmony.dll" Private="false" />
     <Reference Include="$(MLDir)\Il2CppInterop.Runtime.dll" Private="false" />
-    <Reference Include="$(MLDir)\Il2CppInterop.Common.dll" Private="false" />
     <Reference Include="$(Il2CppDir)\Il2Cppmscorlib.dll" Private="false" />
     <Reference Include="$(Il2CppDir)\UnityEngine.CoreModule.dll" Private="false" />
-    <Reference Include="$(Il2CppDir)\UnityEngine.HierarchyCoreModule.dll" Private="false" />
     <Reference Include="$(Il2CppDir)\UnityEngine.UI.dll" Private="false" />
     <Reference Include="$(Il2CppDir)\UnityEngine.UIModule.dll" Private="false" />
     <Reference Include="$(Il2CppDir)\Assembly-CSharp.dll" Private="false" />
+    <!-- Base types of StateMerchantMenu (needed to read its native Pointer) -->
     <Reference Include="$(Il2CppDir)\Il2CppFunselektor.FunCore.Runtime.dll" Private="false" />
   </ItemGroup>
 
