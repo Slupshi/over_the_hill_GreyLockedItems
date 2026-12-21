@@ -1,6 +1,6 @@
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(GreyLockedItems.Mod), "Grey Locked Items", "1.1.0", "Slupshi")]
+[assembly: MelonInfo(typeof(GreyLockedItems.Mod), "Grey Locked Items", "1.1.1", "Slupshi")]
 [assembly: MelonGame("Funselektor", "over the hill")]
 
 namespace GreyLockedItems
